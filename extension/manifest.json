@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown Reader",
+  "version": "1.1.0",
+  "description": "Read raw Markdown links with a GitHub-style layout and your own theme.",
+  "permissions": ["storage"],
+  "content_scripts": [{
+    "matches": ["*://*/*.md", "*://*/*.md?*", "*://*/*.markdown", "*://*/*.markdown?*"],
+    "css": ["reader.css"],
+    "js": ["vendor/marked.umd.js", "vendor/purify.min.js", "vendor/highlight-common.min.js", "theme.js", "reader.js"],
+    "run_at": "document_idle"
+  }]
+}
